@@ -2,9 +2,9 @@ import java.util.Scanner;
 
 public class Matrice {
 
-    static int[][] litMatrice() {
-        Scanner sc = new Scanner(System.in);
+    static Scanner sc = new Scanner(System.in);
 
+    static int[][] litMatrice() {
         System.out.println("Nombre de lignes ?");
         int m = sc.nextInt();
 
@@ -31,8 +31,21 @@ public class Matrice {
         }
     }
 
+    static int[][] additionne(int[][] a, int[][] b) {
+        int[][] c = new int[a.length][a[0].length];
+
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[0].length; j++) {
+                c[i][j] = a[i][j] + b[i][j];
+            }
+        }
+        return c;
+    }
+
     public static void main(String[] args) {
         int[][] a = litMatrice();
-        afficheMatrice(a);
+        int[][] b = litMatrice();
+        int[][] c = additionne(a, b);
+        afficheMatrice(c);
     }
 }
