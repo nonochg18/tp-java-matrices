@@ -64,9 +64,25 @@ public class Matrice {
         return c;
     }
 
+    static int[][] produit(int[][] a, int[][] b) {
+        int[][] c = new int[a.length][b[0].length];
+
+        for (int i = 0; i < a.length; i++) {
+            for (int k = 0; k < b[0].length; k++) {
+                int somme = 0;
+                for (int j = 0; j < b.length; j++) {
+                    somme = somme + a[i][j] * b[j][k];
+                }
+                c[i][k] = somme;
+            }
+        }
+        return c;
+    }
+
     public static void main(String[] args) {
         int[][] a = litMatrice();
-        int[][] c = transpose(a);
+        int[][] b = litMatrice();
+        int[][] c = produit(a, b);
         afficheMatrice(c);
     }
 }
