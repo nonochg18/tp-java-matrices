@@ -53,11 +53,20 @@ public class Matrice {
         return c;
     }
 
+    static int[][] transpose(int[][] a) {
+        int[][] c = new int[a[0].length][a.length];
+
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[0].length; j++) {
+            c[j][i] = a[i][j];
+            }
+        }
+        return c;
+    }
+
     public static void main(String[] args) {
         int[][] a = litMatrice();
-        System.out.println("Entier x ?");
-        int x = sc.nextInt();
-        int[][] c = multiplieParEntier(x, a);
+        int[][] c = transpose(a);
         afficheMatrice(c);
     }
 }
