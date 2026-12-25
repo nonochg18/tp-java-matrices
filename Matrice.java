@@ -42,10 +42,22 @@ public class Matrice {
         return c;
     }
 
+    static int[][] multiplieParEntier(int x, int[][] a) {
+        int[][] c = new int[a.length][a[0].length];
+
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[0].length; j++) {
+                c[i][j] = x * a[i][j];
+            }
+        }
+        return c;
+    }
+
     public static void main(String[] args) {
         int[][] a = litMatrice();
-        int[][] b = litMatrice();
-        int[][] c = additionne(a, b);
+        System.out.println("Entier x ?");
+        int x = sc.nextInt();
+        int[][] c = multiplieParEntier(x, a);
         afficheMatrice(c);
     }
 }
